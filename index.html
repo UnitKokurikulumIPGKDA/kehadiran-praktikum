@@ -2,181 +2,365 @@
 <html lang="ms">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>e-Kehadiran Praktikum IPG</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>e-Kehadiran Praktikum | Institut Pendidikan Guru</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            govBlue: '#0F294A',
+            govBlueLight: '#1B3F6E',
+            govGold: '#C59B27',
+            govSurface: '#F4F6F9',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F4F6F9;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Elak auto-zoom pada iOS Safari apabila fokus input */
+    input, select {
+      font-size: 16px !important;
+    }
+  </style>
 </head>
-<body class="bg-slate-100 min-h-screen flex items-center justify-center p-4">
+<body class="min-h-screen flex flex-col justify-between antialiased">
 
-  <!-- KAD UTAMA -->
-  <div id="mainContainer" class="bg-white w-full max-w-md rounded-2xl shadow-lg p-6 transition-all duration-300">
-    
-    <!-- HEADER -->
-    <div class="text-center mb-6">
-      <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full">SISTEM e-PRAKTIKUM IPG</span>
-      <h1 class="text-2xl font-bold text-slate-800 mt-2">e-Kehadiran Praktikum</h1>
-      <p id="subTajuk" class="text-sm text-slate-500">Pengesahan GPS Radius 150 Meter</p>
-    </div>
-
-    <!-- MESEJ NOTIFIKASI -->
-    <div id="alertBox" class="hidden mb-4 p-3 rounded-lg text-sm font-medium"></div>
-
-    <!-- ========================================================= -->
-    <!-- 1. BORANG LOG MASUK (PELAJAR & ADMIN)                     -->
-    <!-- ========================================================= -->
-    <div id="loginSection">
-      <div class="mb-4">
-        <label class="block text-sm font-medium text-slate-700 mb-1">No. Matrik / ID Pengguna</label>
-        <input type="text" id="inputMatrik" placeholder="Contoh: 2022182440112 atau ADMIN" 
-               class="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-      </div>
-      <div class="mb-6">
-        <label class="block text-sm font-medium text-slate-700 mb-1">No. PIN</label>
-        <input type="password" id="inputPin" placeholder="6 digit akhir IC / PIN Admin" 
-               class="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-      </div>
-      <button id="btnLogin" onclick="prosesLogin()" 
-              class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl transition">
-        Log Masuk
-      </button>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- 2. DASHBOARD PELAJAR                                      -->
-    <!-- ========================================================= -->
-    <div id="dashboardPelajar" class="hidden">
-      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-5">
-        <p class="text-xs text-slate-500">Pelajar Praktikum</p>
-        <h2 id="dispNama" class="font-bold text-slate-800 text-base"></h2>
-        <p id="dispMatrik" class="text-xs text-slate-600 mb-3"></p>
-        <div class="border-t border-slate-200 pt-2">
-          <p class="text-xs text-slate-500">Sekolah Penempatan Rasmi</p>
-          <p id="dispSekolah" class="font-semibold text-emerald-700 text-sm"></p>
-          <p id="dispPpd" class="text-xs text-slate-500"></p>
+  <!-- ===================================================================== -->
+  <!-- JALUR HEADER RASMI KERAJAAN (TOP BAR)                                 -->
+  <!-- ===================================================================== -->
+  <header class="bg-govBlue text-white border-b-4 border-govGold shadow-sm sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <!-- Lencana Perisai IPG / KPM Minimalis -->
+        <div class="w-10 h-10 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6 text-govGold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-[10px] uppercase tracking-wider text-slate-300 font-semibold leading-tight">
+            Kementerian Pendidikan Malaysia
+          </p>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-white leading-snug">
+            Sistem e-Kehadiran Praktikum IPG
+          </h1>
         </div>
       </div>
 
-      <!-- STATUS MASA HARI INI -->
-      <div class="grid grid-cols-2 gap-3 mb-6 text-center">
-        <div class="bg-blue-50 p-3 rounded-xl border border-blue-100">
-          <p class="text-xs text-blue-600 font-medium">Clock-In</p>
-          <p id="dispIn" class="text-lg font-bold text-slate-800 mt-1">--:--:--</p>
-        </div>
-        <div class="bg-amber-50 p-3 rounded-xl border border-amber-100">
-          <p class="text-xs text-amber-600 font-medium">Clock-Out</p>
-          <p id="dispOut" class="text-lg font-bold text-slate-800 mt-1">--:--:--</p>
-        </div>
-      </div>
-
-      <!-- BUTANG KEHADIRAN -->
-      <div class="space-y-3">
-        <button id="btnClockIn" onclick="hantarKehadiran('IN')" 
-                class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3.5 rounded-xl shadow-sm transition">
-          📍 Clock-In Sekarang
-        </button>
-        <button id="btnClockOut" onclick="hantarKehadiran('OUT')" 
-                class="w-full bg-slate-800 hover:bg-slate-900 text-white font-semibold py-3.5 rounded-xl shadow-sm transition">
-          🚪 Clock-Out Sekarang
-        </button>
-      </div>
-
-      <button onclick="logKeluar()" class="w-full mt-6 text-xs text-slate-400 hover:text-slate-600 underline">
+      <!-- Butang Log Keluar di Header (Muncul selepas log masuk) -->
+      <button id="btnHeaderLogout" onclick="logKeluar()" 
+              class="hidden text-xs font-semibold bg-white/10 hover:bg-white/20 active:bg-white/30 text-white px-3 py-2 rounded-md border border-white/20 transition">
         Log Keluar
       </button>
     </div>
+  </header>
 
-    <!-- ========================================================= -->
-    <!-- 3. DASHBOARD ADMIN / UNIT PRAKTIKUM                       -->
-    <!-- ========================================================= -->
-    <div id="dashboardAdmin" class="hidden">
-      <!-- KAD STATISTIK -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
-          <p class="text-xs text-slate-500 font-medium">Jumlah Pelajar Berdaftar</p>
-          <p id="statTotalPelajar" class="text-2xl font-bold text-slate-800 mt-1">0</p>
+  <!-- ===================================================================== -->
+  <!-- KANDUNGAN UTAMA                                                       -->
+  <!-- ===================================================================== -->
+  <main class="flex-grow w-full max-w-5xl mx-auto px-4 py-5 sm:py-8">
+
+    <!-- NOTIFIKASI RASMI (ALERT BANNER) -->
+    <div id="alertBox" class="hidden max-w-md mx-auto mb-4 p-3.5 rounded-lg border-l-4 text-sm font-medium shadow-sm"></div>
+
+    <!-- =================================================================== -->
+    <!-- 1. MODUL LOG MASUK (PELAJAR & UNIT PRAKTIKUM)                       -->
+    <!-- =================================================================== -->
+    <section id="loginSection" class="max-w-md mx-auto">
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- Jalur Tajuk Kad -->
+        <div class="bg-slate-50 px-5 py-4 border-b border-slate-200">
+          <h2 class="text-base font-bold text-govBlue">Log Masuk Pengguna</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Sila masukkan maklumat pengenalan rasmi yang berdaftar.</p>
         </div>
-        <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl">
-          <p class="text-xs text-emerald-700 font-medium">Rekod Clock-In (Tapisan)</p>
-          <p id="statClockIn" class="text-2xl font-bold text-emerald-800 mt-1">0</p>
+
+        <form onsubmit="event.preventDefault(); prosesLogin();" class="p-5 space-y-4">
+          <div>
+            <label for="inputMatrik" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
+              No. Matrik Pelajar / ID Admin
+            </label>
+            <input type="text" id="inputMatrik" autocomplete="username" placeholder="Contoh: 2022182440112"
+                   class="w-full px-3.5 py-3 bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400 focus:border-govBlue focus:ring-2 focus:ring-govBlue/20 focus:outline-none transition">
+          </div>
+
+          <div>
+            <label for="inputPin" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
+              No. PIN Keselamatan
+            </label>
+            <input type="password" id="inputPin" inputmode="numeric" autocomplete="current-password" placeholder="6 digit terakhir No. Kad Pengenalan"
+                   class="w-full px-3.5 py-3 bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400 focus:border-govBlue focus:ring-2 focus:ring-govBlue/20 focus:outline-none transition">
+          </div>
+
+          <div class="pt-2">
+            <button type="submit" id="btnLogin"
+                    class="w-full bg-govBlue hover:bg-govBlueLight active:scale-[0.99] text-white font-semibold py-3.5 px-4 rounded-lg shadow-sm transition flex items-center justify-center space-x-2">
+              <span>Sahkan &amp; Log Masuk</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <!-- Nota Panduan Ringkas -->
+        <div class="bg-slate-50 px-5 py-3 border-t border-slate-200 text-xs text-slate-600 flex items-start space-x-2">
+          <svg class="w-4 h-4 text-govBlue shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span>Pengesahan kehadiran memerlukan akses lokasi GPS dalam lingkungan <strong>150 meter</strong> dari koordinat rasmi sekolah penempatan.</span>
         </div>
-        <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl">
-          <p class="text-xs text-blue-700 font-medium">Rekod Clock-Out (Tapisan)</p>
-          <p id="statClockOut" class="text-2xl font-bold text-blue-800 mt-1">0</p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. PAPAN PEMUKA PELAJAR (MOBILE-FIRST THUMB ZONE)                   -->
+    <!-- =================================================================== -->
+    <section id="dashboardPelajar" class="hidden max-w-md mx-auto space-y-4">
+
+      <!-- Kad Jam Masa Nyata Rasmi -->
+      <div class="bg-govBlue text-white rounded-xl p-4 shadow-sm flex items-center justify-between">
+        <div>
+          <p id="liveTarikh" class="text-xs text-slate-300 font-medium">Memuatkan tarikh...</p>
+          <p id="liveJam" class="text-2xl font-bold tracking-wider font-mono mt-0.5">--:--:--</p>
+        </div>
+        <div class="text-right">
+          <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5 animate-pulse"></span>
+            Radius 150m
+          </span>
         </div>
       </div>
 
-      <!-- BAR PENAPIS & EKSPORT -->
-      <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-4 grid grid-cols-1 md:grid-cols-4 gap-3">
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Tarikh</label>
-          <input type="date" id="filterTarikh" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+      <!-- Kad Maklumat Profil & Sekolah Penempatan -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm divide-y divide-slate-100">
+        <div class="p-4">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Maklumat Guru Pelatih</span>
+          <h2 id="dispNama" class="text-base font-bold text-slate-900 mt-0.5 leading-snug"></h2>
+          <p id="dispMatrik" class="text-xs text-slate-600 font-medium mt-1"></p>
         </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Kohort</label>
-          <select id="filterKohort" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
-            <option value="SEMUA">Semua Kohort</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Carian Nama / Matrik / Sekolah</label>
-          <input type="text" id="filterCarian" placeholder="Taip kata kunci..." 
-                 class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
-        </div>
-        <div class="flex items-end gap-2">
-          <button onclick="tapisRekodAdmin()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold py-2 px-3 rounded-lg transition">
-            Tapis
-          </button>
-          <button onclick="muatTurunCSV()" class="bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold py-2 px-3 rounded-lg transition" title="Muat Turun CSV">
-            CSV
-          </button>
+        <div class="p-4 bg-slate-50/70">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-govBlue">Sekolah Penempatan Rasmi</span>
+          <p id="dispSekolah" class="text-sm font-bold text-slate-800 mt-0.5 leading-snug"></p>
+          <p id="dispPpd" class="text-xs text-slate-500 font-medium mt-0.5"></p>
         </div>
       </div>
 
-      <!-- JADUAL REKOD KEHADIRAN -->
-      <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-96">
-        <table class="min-w-full divide-y divide-slate-200 text-left text-xs">
-          <thead class="bg-slate-100 text-slate-700 font-semibold sticky top-0">
-            <tr>
-              <th class="px-3 py-2.5">Tarikh</th>
-              <th class="px-3 py-2.5">Pelajar</th>
-              <th class="px-3 py-2.5">Sekolah</th>
-              <th class="px-3 py-2.5">Masuk</th>
-              <th class="px-3 py-2.5">Keluar</th>
-              <th class="px-3 py-2.5">Status GPS</th>
-            </tr>
-          </thead>
-          <tbody id="jadualAdminBody" class="divide-y divide-slate-100 bg-white">
-            <tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">Tiada rekod ditemui.</td></tr>
-          </tbody>
-        </table>
+      <!-- Status Rekod Kehadiran Hari Ini -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Status Kehadiran Hari Ini</h3>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3 rounded-lg border border-slate-200 bg-slate-50">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-600">Masa Masuk</span>
+              <span id="badgeIn" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-600">BELUM</span>
+            </div>
+            <p id="dispIn" class="text-lg font-bold text-slate-900 font-mono mt-1.5">--:--:--</p>
+          </div>
+
+          <div class="p-3 rounded-lg border border-slate-200 bg-slate-50">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-600">Masa Keluar</span>
+              <span id="badgeOut" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-600">BELUM</span>
+            </div>
+            <p id="dispOut" class="text-lg font-bold text-slate-900 font-mono mt-1.5">--:--:--</p>
+          </div>
+        </div>
       </div>
 
-      <div class="flex justify-between items-center mt-5">
-        <button onclick="paparSemuaTarikh()" class="text-xs text-emerald-700 hover:underline font-medium">
-          Papar Semua Tarikh
+      <!-- Butang Tindakan Utama (Saiz Besar Mesra Ibu Jari) -->
+      <div class="space-y-3 pt-1">
+        <button id="btnClockIn" onclick="hantarKehadiran('IN')"
+                class="w-full bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] disabled:opacity-50 text-white font-bold py-4 px-5 rounded-xl shadow-sm transition flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <div class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </div>
+            <div class="text-left">
+              <span class="block text-sm font-bold leading-tight">Rekod Masuk (Clock-In)</span>
+              <span class="block text-[11px] text-emerald-100 font-normal">Sahkan kehadiran tiba di sekolah</span>
+            </div>
+          </div>
+          <svg class="w-5 h-5 text-emerald-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
         </button>
-        <button onclick="logKeluar()" class="text-xs text-slate-500 hover:text-slate-700 underline">
-          Log Keluar Admin
+
+        <button id="btnClockOut" onclick="hantarKehadiran('OUT')"
+                class="w-full bg-govBlue hover:bg-govBlueLight active:scale-[0.99] disabled:opacity-50 text-white font-bold py-4 px-5 rounded-xl shadow-sm transition flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <div class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+              </svg>
+            </div>
+            <div class="text-left">
+              <span class="block text-sm font-bold leading-tight">Rekod Keluar (Clock-Out)</span>
+              <span class="block text-[11px] text-slate-300 font-normal">Sahkan tamat sesi persekolahan</span>
+            </div>
+          </div>
+          <svg class="w-5 h-5 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
         </button>
       </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. PAPAN PEMUKA UNIT PRAKTIKUM / ADMIN (RESPONSIF TELEFON & PC)     -->
+    <!-- =================================================================== -->
+    <section id="dashboardAdmin" class="hidden space-y-5">
+
+      <!-- Tajuk Seksyen & Eksport -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-govGold">Unit Praktikum IPG</span>
+          <h2 class="text-lg font-bold text-govBlue">Pemantauan Kehadiran Guru Pelatih</h2>
+        </div>
+        <button onclick="muatTurunCSV()"
+                class="inline-flex items-center justify-center space-x-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-2.5 px-4 rounded-lg shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+          <span>Muat Turun Laporan (CSV)</span>
+        </button>
+      </div>
+
+      <!-- Ringkasan Statistik 3 Lajur -->
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+        <div class="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
+          <p class="text-[11px] sm:text-xs font-semibold text-slate-500">Berdaftar</p>
+          <p id="statTotalPelajar" class="text-xl sm:text-2xl font-bold text-govBlue mt-1">0</p>
+        </div>
+        <div class="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm border-l-4 border-l-emerald-600">
+          <p class="text-[11px] sm:text-xs font-semibold text-slate-500">Clock-In</p>
+          <p id="statClockIn" class="text-xl sm:text-2xl font-bold text-emerald-700 mt-1">0</p>
+        </div>
+        <div class="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm border-l-4 border-l-amber-500">
+          <p class="text-[11px] sm:text-xs font-semibold text-slate-500">Clock-Out</p>
+          <p id="statClockOut" class="text-xl sm:text-2xl font-bold text-amber-700 mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- Bar Penapisan Data -->
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tarikh Rekod</label>
+            <input type="date" id="filterTarikh"
+                   class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:border-govBlue focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kohort / Ambilan</label>
+            <select id="filterKohort"
+                    class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm bg-white focus:border-govBlue focus:outline-none">
+              <option value="SEMUA">Semua Kohort</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Carian Pantas</label>
+            <input type="text" id="filterCarian" placeholder="Nama, No. Matrik atau Kod Sekolah"
+                   class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:border-govBlue focus:outline-none">
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-1">
+          <button onclick="paparSemuaTarikh()" class="text-xs font-semibold text-govBlue hover:underline">
+            Papar Semua Tarikh
+          </button>
+          <button onclick="tapisRekodAdmin()"
+                  class="bg-govBlue hover:bg-govBlueLight text-white text-xs font-bold py-2.5 px-5 rounded-lg transition">
+            Tapis Rekod
+          </button>
+        </div>
+      </div>
+
+      <!-- PAPARAN REKOD: SENARAI KAD (TELEFON) & JADUAL (KOMPUTER) -->
+      <!-- 1. Versi Telefon Bimbit (Mobile Cards) -->
+      <div id="senaraiKadAdmin" class="sm:hidden space-y-3"></div>
+
+      <!-- 2. Versi Komputer / Tablet (Desktop Table) -->
+      <div class="hidden sm:block bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto max-h-[450px]">
+          <table class="min-w-full divide-y divide-slate-200 text-left text-xs">
+            <thead class="bg-govBlue text-white font-semibold sticky top-0">
+              <tr>
+                <th class="px-4 py-3">Tarikh</th>
+                <th class="px-4 py-3">Guru Pelatih</th>
+                <th class="px-4 py-3">Sekolah Penempatan</th>
+                <th class="px-4 py-3">Masuk</th>
+                <th class="px-4 py-3">Keluar</th>
+                <th class="px-4 py-3">Pengesahan GPS</th>
+              </tr>
+            </thead>
+            <tbody id="jadualAdminBody" class="divide-y divide-slate-200 bg-white">
+              <tr><td colspan="6" class="px-4 py-8 text-center text-slate-400">Tiada rekod ditemui.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER RASMI KERAJAAN                                                 -->
+  <!-- ===================================================================== -->
+  <footer class="bg-white border-t border-slate-200 py-4 px-4 mt-8">
+    <div class="max-w-5xl mx-auto text-center text-[11px] text-slate-500">
+      <p class="font-semibold text-slate-600">Hak Cipta Terpelihara &copy; 2026 Institut Pendidikan Guru Malaysia</p>
+      <p class="mt-0.5">Paparan terbaik menggunakan pelayar mudah alih terkini dengan pengaktifan GPS.</p>
     </div>
+  </footer>
 
-  </div>
-
+  <!-- ===================================================================== -->
+  <!-- LOGIK JAVASCRIPT & SAMBUNGAN API GOOGLE APPS SCRIPT                   -->
+  <!-- ===================================================================== -->
   <script>
-    // PAUTAN WEB APP GOOGLE APPS SCRIPT ANDA
     const API_URL = 'https://script.google.com/macros/s/AKfycbxb5Y4D68OFAMT5tVo35liT-HEwHXSnbQmfC-qpGkqYFqatoRTae4q_wbkoJXrYVI8/exec';
 
     let currentMatrik = '';
     let dataRekodSemasa = [];
 
-    // Fungsi Penghubung API (Mengelak ralat CORS dengan text/plain)
+    // Jam Digital Masa Nyata Bahasa Melayu
+    function kemasKiniJam() {
+      const elJam = document.getElementById('liveJam');
+      const elTarikh = document.getElementById('liveTarikh');
+      if (!elJam || !elTarikh) return;
+
+      const kini = new Date();
+      const hari = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
+      const bulan = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
+
+      elTarikh.textContent = hari[kini.getDay()] + ', ' + kini.getDate() + ' ' + bulan[kini.getMonth()] + ' ' + kini.getFullYear();
+      elJam.textContent = kini.toTimeString().split(' ')[0];
+    }
+    setInterval(kemasKiniJam, 1000);
+    kemasKiniJam();
+
+    // Panggilan API ke Google Apps Script (Bypass CORS)
     async function panggilAPI(payload) {
       const response = await fetch(API_URL, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'text/plain;charset=utf-8'
-        },
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       });
       return await response.json();
@@ -185,24 +369,48 @@
     function paparMesej(teks, jenis) {
       const box = document.getElementById('alertBox');
       box.textContent = teks;
-      box.className = 'mb-4 p-3 rounded-lg text-sm font-medium ' + 
-        (jenis === 'error' ? 'bg-red-100 text-red-700 border border-red-200' : 'bg-emerald-100 text-emerald-800 border border-emerald-200');
+      if (jenis === 'error') {
+        box.className = 'max-w-md mx-auto mb-4 p-3.5 rounded-lg border-l-4 border-red-600 bg-red-50 text-red-800 text-sm font-medium shadow-sm';
+      } else if (jenis === 'info') {
+        box.className = 'max-w-md mx-auto mb-4 p-3.5 rounded-lg border-l-4 border-govBlue bg-blue-50 text-govBlue text-sm font-medium shadow-sm';
+      } else {
+        box.className = 'max-w-md mx-auto mb-4 p-3.5 rounded-lg border-l-4 border-emerald-600 bg-emerald-50 text-emerald-900 text-sm font-medium shadow-sm';
+      }
       box.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function kemasKiniBadgeMasa(jenis, masa) {
+      if (jenis === 'IN' && masa) {
+        document.getElementById('dispIn').textContent = masa;
+        const b = document.getElementById('badgeIn');
+        b.textContent = 'SAH';
+        b.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800';
+      }
+      if (jenis === 'OUT' && masa) {
+        document.getElementById('dispOut').textContent = masa;
+        const b = document.getElementById('badgeOut');
+        b.textContent = 'SAH';
+        b.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800';
+      }
     }
 
     async function prosesLogin() {
-      const idPengguna = document.getElementById('inputMatrik').value;
-      const pin = document.getElementById('inputPin').value;
-      if (!idPengguna || !pin) return paparMesej('Sila masukkan ID Pengguna / No. Matrik dan PIN.', 'error');
+      const idPengguna = document.getElementById('inputMatrik').value.trim();
+      const pin = document.getElementById('inputPin').value.trim();
+      if (!idPengguna || !pin) {
+        return paparMesej('Sila masukkan No. Matrik / ID Pengguna dan No. PIN.', 'error');
+      }
 
       const btn = document.getElementById('btnLogin');
+      const teksAsal = btn.innerHTML;
       btn.disabled = true;
-      btn.textContent = 'Menyambung ke Pelayan...';
+      btn.textContent = 'Mengesahkan Maklumat...';
 
       try {
         const res = await panggilAPI({ action: 'login', idPengguna: idPengguna, pin: pin });
         btn.disabled = false;
-        btn.textContent = 'Log Masuk';
+        btn.innerHTML = teksAsal;
 
         if (!res.success) {
           return paparMesej(res.message, 'error');
@@ -210,13 +418,10 @@
 
         document.getElementById('alertBox').classList.add('hidden');
         document.getElementById('loginSection').classList.add('hidden');
+        document.getElementById('btnHeaderLogout').classList.remove('hidden');
 
         if (res.role === 'ADMIN') {
-          document.getElementById('mainContainer').classList.remove('max-w-md');
-          document.getElementById('mainContainer').classList.add('max-w-5xl');
-          document.getElementById('subTajuk').textContent = 'Panel Pemantauan Unit Praktikum / Pensyarah';
           document.getElementById('filterTarikh').value = res.tarikhDefault;
-
           const selectKohort = document.getElementById('filterKohort');
           selectKohort.innerHTML = '<option value="SEMUA">Semua Kohort</option>';
           res.adminData.senaraiKohort.forEach(function(k) {
@@ -226,35 +431,37 @@
             selectKohort.appendChild(opt);
           });
 
-          kemasKiniJadualAdmin(res.adminData);
+          kemasKiniPaparanAdmin(res.adminData);
           document.getElementById('dashboardAdmin').classList.remove('hidden');
         } else {
           currentMatrik = res.pelajar.matrik;
           document.getElementById('dispNama').textContent = res.pelajar.nama;
           document.getElementById('dispMatrik').textContent = res.pelajar.matrik + ' • ' + res.pelajar.opsyen;
-          document.getElementById('dispSekolah').textContent = res.sekolah.kod + ' - ' + res.sekolah.nama;
+          document.getElementById('dispSekolah').textContent = res.sekolah.kod + ' — ' + res.sekolah.nama;
           document.getElementById('dispPpd').textContent = res.sekolah.ppd;
-          document.getElementById('dispIn').textContent = res.statusHariIni.clockIn || '--:--:--';
-          document.getElementById('dispOut').textContent = res.statusHariIni.clockOut || '--:--:--';
+
+          if (res.statusHariIni.clockIn) kemasKiniBadgeMasa('IN', res.statusHariIni.clockIn);
+          if (res.statusHariIni.clockOut) kemasKiniBadgeMasa('OUT', res.statusHariIni.clockOut);
+
           document.getElementById('dashboardPelajar').classList.remove('hidden');
         }
       } catch (err) {
         btn.disabled = false;
-        btn.textContent = 'Log Masuk';
-        paparMesej('Gagal menghubungi API Google Apps Script. Pastikan doPost telah ditambah & di-deploy semula.', 'error');
+        btn.innerHTML = teksAsal;
+        paparMesej('Gangguan sambungan pelayan. Sila semak rangkaian internet anda dan cuba lagi.', 'error');
       }
     }
 
     function hantarKehadiran(jenis) {
       if (!navigator.geolocation) {
-        return paparMesej('Pelayar telefon anda tidak menyokong GPS.', 'error');
+        return paparMesej('Peranti atau pelayar anda tidak menyokong fungsi GPS.', 'error');
       }
 
       const btnIn = document.getElementById('btnClockIn');
       const btnOut = document.getElementById('btnClockOut');
       btnIn.disabled = true;
       btnOut.disabled = true;
-      paparMesej('Mengesan lokasi GPS tepat anda... Sila tunggu.', 'success');
+      paparMesej('Sedang mendapatkan koordinat GPS tepat anda. Sila tunggu sebentar...', 'info');
 
       navigator.geolocation.getCurrentPosition(
         async function(pos) {
@@ -274,20 +481,19 @@
               return paparMesej(res.message, 'error');
             }
             paparMesej(res.message, 'success');
-            if (jenis === 'IN') document.getElementById('dispIn').textContent = res.masa;
-            if (jenis === 'OUT') document.getElementById('dispOut').textContent = res.masa;
+            kemasKiniBadgeMasa(jenis, res.masa);
           } catch (err) {
             btnIn.disabled = false;
             btnOut.disabled = false;
-            paparMesej('Ralat sambungan pelayan semasa menghantar kehadiran.', 'error');
+            paparMesej('Gagal menghantar rekod ke pangkalan data. Sila cuba sebentar lagi.', 'error');
           }
         },
         function(err) {
           btnIn.disabled = false;
           btnOut.disabled = false;
-          paparMesej('Akses GPS dihalang. Sila benarkan kebenaran lokasi (Location Permission) pada pelayar anda.', 'error');
+          paparMesej('Akses lokasi (GPS) disekat. Sila aktifkan Location pada tetapan telefon dan benarkan akses pelayar.', 'error');
         },
-        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
       );
     }
 
@@ -296,7 +502,7 @@
       const kohort = document.getElementById('filterKohort').value;
       const carian = document.getElementById('filterCarian').value;
 
-      paparMesej('Memuatkan rekod...', 'success');
+      paparMesej('Memuatkan rekod kehadiran...', 'info');
       try {
         const data = await panggilAPI({
           action: 'laporanAdmin',
@@ -305,9 +511,9 @@
           carian: carian
         });
         document.getElementById('alertBox').classList.add('hidden');
-        kemasKiniJadualAdmin(data);
+        kemasKiniPaparanAdmin(data);
       } catch (err) {
-        paparMesej('Gagal memuatkan laporan Admin.', 'error');
+        paparMesej('Gagal memuatkan data daripada pelayan.', 'error');
       }
     }
 
@@ -316,33 +522,63 @@
       tapisRekodAdmin();
     }
 
-    function kemasKiniJadualAdmin(data) {
-      dataRekodSemasa = data.rekod;
+    function kemasKiniPaparanAdmin(data) {
+      dataRekodSemasa = data.rekod || [];
       document.getElementById('statTotalPelajar').textContent = data.statistik.jumlahPelajar;
       document.getElementById('statClockIn').textContent = data.statistik.hadirHariIni;
       document.getElementById('statClockOut').textContent = data.statistik.selesaiKeluar;
 
       const tbody = document.getElementById('jadualAdminBody');
-      if (!data.rekod || data.rekod.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">Tiada rekod kehadiran bagi tapisan ini.</td></tr>';
+      const kadContainer = document.getElementById('senaraiKadAdmin');
+
+      if (dataRekodSemasa.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-8 text-center text-slate-400">Tiada rekod kehadiran bagi kriteria tapisan ini.</td></tr>';
+        kadContainer.innerHTML = '<div class="bg-white p-6 rounded-xl border border-slate-200 text-center text-xs text-slate-400">Tiada rekod kehadiran bagi kriteria tapisan ini.</div>';
         return;
       }
 
-      tbody.innerHTML = data.rekod.map(function(r) {
+      // 1. Bina Jadual Desktop
+      tbody.innerHTML = dataRekodSemasa.map(function(r) {
         return '<tr class="hover:bg-slate-50">' +
-          '<td class="px-3 py-2 whitespace-nowrap font-medium text-slate-700">' + r.tarikh + '</td>' +
-          '<td class="px-3 py-2"><div class="font-semibold text-slate-800">' + r.nama + '</div><div class="text-slate-400">' + r.matrik + '</div></td>' +
-          '<td class="px-3 py-2"><div class="font-medium text-emerald-700">' + r.kod_sekolah + '</div><div class="text-slate-500 truncate max-w-xs">' + r.nama_sekolah + '</div></td>' +
-          '<td class="px-3 py-2 whitespace-nowrap font-semibold text-blue-700">' + r.masa_masuk + '</td>' +
-          '<td class="px-3 py-2 whitespace-nowrap font-semibold text-amber-700">' + r.masa_keluar + '</td>' +
-          '<td class="px-3 py-2 whitespace-nowrap"><span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-medium">' + r.status + '</span></td>' +
+          '<td class="px-4 py-3 whitespace-nowrap font-semibold text-slate-700">' + r.tarikh + '</td>' +
+          '<td class="px-4 py-3"><div class="font-bold text-slate-900">' + r.nama + '</div><div class="text-slate-500">' + r.matrik + '</div></td>' +
+          '<td class="px-4 py-3"><div class="font-bold text-govBlue">' + r.kod_sekolah + '</div><div class="text-slate-500 truncate max-w-xs">' + r.nama_sekolah + '</div></td>' +
+          '<td class="px-4 py-3 whitespace-nowrap font-mono font-bold text-emerald-700">' + r.masa_masuk + '</td>' +
+          '<td class="px-4 py-3 whitespace-nowrap font-mono font-bold text-amber-700">' + r.masa_keluar + '</td>' +
+          '<td class="px-4 py-3 whitespace-nowrap"><span class="bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-md font-semibold">' + r.status + '</span></td>' +
         '</tr>';
+      }).join('');
+
+      // 2. Bina Kad Mudah Alih (Mobile Cards)
+      kadContainer.innerHTML = dataRekodSemasa.map(function(r) {
+        return '<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-2.5">' +
+          '<div class="flex items-start justify-between gap-2">' +
+            '<div>' +
+              '<p class="text-xs font-bold text-slate-900 leading-snug">' + r.nama + '</p>' +
+              '<p class="text-[11px] text-slate-500">' + r.matrik + ' • ' + r.tarikh + '</p>' +
+            '</div>' +
+            '<span class="shrink-0 bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold px-2 py-0.5 rounded">' + r.status + '</span>' +
+          '</div>' +
+          '<div class="text-[11px] text-slate-600 bg-slate-50 px-2.5 py-1.5 rounded border border-slate-100">' +
+            '<strong class="text-govBlue">' + r.kod_sekolah + '</strong> — ' + r.nama_sekolah +
+          '</div>' +
+          '<div class="grid grid-cols-2 gap-2 pt-1 text-xs">' +
+            '<div class="bg-emerald-50/60 px-2.5 py-1.5 rounded border border-emerald-100">' +
+              '<span class="block text-[10px] text-slate-500">Masuk</span>' +
+              '<span class="font-mono font-bold text-emerald-800">' + r.masa_masuk + '</span>' +
+            '</div>' +
+            '<div class="bg-amber-50/60 px-2.5 py-1.5 rounded border border-amber-100">' +
+              '<span class="block text-[10px] text-slate-500">Keluar</span>' +
+              '<span class="font-mono font-bold text-amber-800">' + r.masa_keluar + '</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
       }).join('');
     }
 
     function muatTurunCSV() {
       if (!dataRekodSemasa || dataRekodSemasa.length === 0) {
-        return paparMesej('Tiada data untuk dimuat turun.', 'error');
+        return paparMesej('Tiada rekod untuk dimuat turun.', 'error');
       }
       const header = ['ID Rekod', 'Tarikh', 'No Matrik', 'Nama Pelajar', 'Kohort', 'Opsyen', 'Kod Sekolah', 'Nama Sekolah', 'Masa Masuk', 'Masa Keluar', 'Jarak (m)', 'Status', 'GPS'];
       const baris = dataRekodSemasa.map(r => [
@@ -362,12 +598,17 @@
     function logKeluar() {
       currentMatrik = '';
       document.getElementById('inputPin').value = '';
+      document.getElementById('dispIn').textContent = '--:--:--';
+      document.getElementById('dispOut').textContent = '--:--:--';
+      document.getElementById('badgeIn').textContent = 'BELUM';
+      document.getElementById('badgeIn').className = 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-600';
+      document.getElementById('badgeOut').textContent = 'BELUM';
+      document.getElementById('badgeOut').className = 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-600';
+
       document.getElementById('alertBox').classList.add('hidden');
       document.getElementById('dashboardPelajar').classList.add('hidden');
       document.getElementById('dashboardAdmin').classList.add('hidden');
-      document.getElementById('mainContainer').classList.remove('max-w-5xl');
-      document.getElementById('mainContainer').classList.add('max-w-md');
-      document.getElementById('subTajuk').textContent = 'Pengesahan GPS Radius 150 Meter';
+      document.getElementById('btnHeaderLogout').classList.add('hidden');
       document.getElementById('loginSection').classList.remove('hidden');
     }
   </script>
